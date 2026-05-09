@@ -1,0 +1,81 @@
+{
+  "entities": {
+    "Brokerage": {
+      "title": "Brokerage",
+      "description": "A brokerage organization.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "visibilityToggle": { "type": "boolean" },
+        "maxDeveloperNodes": { "type": "number" },
+        "adminUid": { "type": "string" }
+      },
+      "required": ["id", "name", "visibilityToggle", "maxDeveloperNodes", "adminUid"]
+    },
+    "User": {
+      "title": "User",
+      "description": "A user in the system.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "role": { "type": "string", "enum": ["SuperAdmin", "BrokerageAdmin", "Director", "Manager", "Agent"] },
+        "brokerageId": { "type": "string" },
+        "managerUid": { "type": "string", "nullable": true },
+        "directorUid": { "type": "string", "nullable": true }
+      },
+      "required": ["uid", "email", "role", "brokerageId"]
+    },
+    "DeveloperNode": {
+      "title": "DeveloperNode",
+      "description": "Developer node configuration within a brokerage.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "brokerageId": { "type": "string" },
+        "developerName": { "type": "string" },
+        "grossRate": { "type": "number" },
+        "agentSplit": { "type": "number" },
+        "managerSplit": { "type": "number" },
+        "directorSplit": { "type": "number" }
+      },
+      "required": ["id", "brokerageId", "developerName", "grossRate", "agentSplit", "managerSplit", "directorSplit"]
+    },
+    "Deal": {
+      "title": "Deal",
+      "description": "The ledger for a deal.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "brokerageId": { "type": "string" },
+        "agentUid": { "type": "string" },
+        "managerUid": { "type": "string" },
+        "directorUid": { "type": "string" },
+        "developerNodeId": { "type": "string" },
+        "totalContractPrice": { "type": "number" },
+        "status": { "type": "string", "enum": ["Pending", "Approved", "Paid"] },
+        "voucherUrl": { "type": "string" }
+      },
+      "required": ["id", "brokerageId", "agentUid", "developerNodeId", "totalContractPrice", "status"]
+    }
+  },
+  "firestore": {
+    "/brokerages/{brokerageId}": {
+      "schema": { "$ref": "#/entities/Brokerage" },
+      "description": "Brokerages"
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "Users"
+    },
+    "/developerNodes/{nodeId}": {
+      "schema": { "$ref": "#/entities/DeveloperNode" },
+      "description": "Developer Nodes"
+    },
+    "/deals/{dealId}": {
+      "schema": { "$ref": "#/entities/Deal" },
+      "description": "Deals"
+    }
+  }
+}

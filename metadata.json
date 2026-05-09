@@ -1,0 +1,6 @@
+{
+  "name": "Commission Command Center",
+  "description": "A multi-tenant system with Firebase Auth, role-based access, and commission hierarchy tracking.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}

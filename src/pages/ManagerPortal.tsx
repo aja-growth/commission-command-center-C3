@@ -140,8 +140,16 @@ export default function ManagerPortal() {
     });
   };
 
-  const pendingDeals = deduplicateDeals(deals.filter(d => d?.status === 'PENDING_MANAGER'));
-  const approvedDeals = deduplicateDeals(deals.filter(d => !!d?.managerSignedAt));
+  // Managers see deals assigned to them to review, or ones they've already signed
+  // "Pending" now includes deals they kicked back (monitoring)
+  const pendingDeals = deduplicateDeals(deals.filter(d => 
+    d?.status === 'PENDING_MANAGER' || d?.status === 'action_required'
+  ));
+  
+  // "Approved" includes everything that has passed their level
+  const approvedDeals = deduplicateDeals(deals.filter(d => 
+    !!d?.managerSignedAt || ['PENDING_DIRECTOR', 'PENDING_BROKERAGE', 'APPROVED_FINAL', 'SETTLED'].includes(d?.status)
+  ));
 
   return (
     <div className="min-h-screen bg-[#0F172A] font-sans text-slate-200 -m-4 sm:-m-8 p-8">

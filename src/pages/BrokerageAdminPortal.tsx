@@ -115,10 +115,10 @@ export default function BrokerageAdminPortal() {
     return (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0);
   });
 
-  // KPI Calculations with Stability Patch
-  const totalGrossVolume = deals.reduce((sum, d) => sum + (d?.grossCommission || 0), 0);
-  const totalHouseRevenue = deals.reduce((sum, d) => sum + (d?.financials?.houseCut || 0), 0);
-  const pendingBrokerageDeals = deals.filter(d => d?.status === 'PENDING_BROKERAGE');
+  // KPI Calculations with Stability Patch (Sync with deduplicated/filtered deals)
+  const totalGrossVolume = filteredDeals.reduce((sum, d) => sum + (d?.grossCommission || 0), 0);
+  const totalHouseRevenue = filteredDeals.reduce((sum, d) => sum + (d?.financials?.houseCut || 0), 0);
+  const pendingBrokerageDealsCount = filteredDeals.filter(d => d?.status === 'PENDING_BROKERAGE').length;
 
   const handleExecute = async (deal: Deal) => {
     try {
@@ -294,7 +294,7 @@ export default function BrokerageAdminPortal() {
         </div>
         <div className="bg-slate-800 border border-slate-700 rounded-xl p-4 sm:p-5 shadow-sm">
           <p className="text-[10px] sm:text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Queue (Broker)</p>
-          <p className="text-xl sm:text-3xl font-bold text-amber-500">{pendingBrokerageDeals.length}</p>
+          <p className="text-xl sm:text-3xl font-bold text-amber-500">{pendingBrokerageDealsCount}</p>
         </div>
         <div className="bg-slate-800 border border-slate-700 rounded-xl p-4 sm:p-5 shadow-sm">
           <p className="text-[10px] sm:text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Active Nodes</p>

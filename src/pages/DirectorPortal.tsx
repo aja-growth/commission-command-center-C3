@@ -66,8 +66,14 @@ export default function DirectorPortal() {
     });
   };
 
-  const pendingDeals = deduplicateDeals(deals.filter(d => d?.status === 'PENDING_DIRECTOR'));
-  const approvedDeals = deduplicateDeals(deals.filter(d => !!d?.directorSignedAt));
+  // Directors see deals in their unit queue or ones they've approved
+  const pendingDeals = deduplicateDeals(deals.filter(d => 
+    d?.status === 'PENDING_DIRECTOR' || d?.status === 'PENDING_MANAGER' || d?.status === 'action_required'
+  ));
+  
+  const approvedDeals = deduplicateDeals(deals.filter(d => 
+    !!d?.directorSignedAt || ['PENDING_BROKERAGE', 'APPROVED_FINAL', 'SETTLED'].includes(d?.status)
+  ));
 
   const handlePush = async (deal: Deal) => {
     try {
